@@ -230,7 +230,16 @@ const myFunction = ( param ) => {
 - Remove `console.log()` in production
 - Use proper debugging tools
 
-## CSS Coding Standards
+## CSS/SCSS Coding Standards
+
+**IMPORTANT: Always use SCSS (Sass) format instead of plain CSS.**
+
+### SCSS Format
+- Use SCSS syntax with nesting, variables, and mixins
+- Compile SCSS to CSS for production
+- Use SCSS variables for colors, spacing, and other reusable values
+- Leverage SCSS nesting for better organization
+- Use SCSS mixins for repeated patterns
 
 ### Indentation
 - Use **tabs** for indentation
@@ -241,10 +250,24 @@ const myFunction = ( param ) => {
 - Be descriptive
 - Consider BEM methodology
 
-```css
-.my-element {}
-.my-element__child {}
-.my-element--modifier {}
+```scss
+// SCSS Variables
+$primary-color: #0073aa;
+$spacing-unit: 20px;
+
+// SCSS Nesting
+.my-element {
+    color: $primary-color;
+    margin: $spacing-unit;
+    
+    &__child {
+        padding: $spacing-unit / 2;
+    }
+    
+    &--modifier {
+        font-weight: bold;
+    }
+}
 ```
 
 ### Selectors

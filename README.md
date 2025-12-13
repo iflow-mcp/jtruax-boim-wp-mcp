@@ -340,6 +340,10 @@ For issues, questions, or contributions, please open an issue on GitHub.
 
 ## Changelog
 
+### 1.0.1
+- Removed WPCodebox formatting overrides (code formatting now handled by default agent)
+- Added SCSS formatting rule (all CSS code generation now uses SCSS format)
+
 ### 1.0.0
 - Initial release
 - WPCodebox formatting tools

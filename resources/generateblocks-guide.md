@@ -144,13 +144,31 @@ The Query Loop block displays posts dynamically.
 
 ### Customization
 
-#### CSS Customization
+#### CSS/SCSS Customization
+**Note: Always use SCSS format - compile to CSS for production**
+
+```scss
+// SCSS format (compile to CSS before using)
+$gb-primary: #0073aa;
+$gb-spacing: 20px;
+
+.gb-container {
+    background-color: $gb-primary;
+    padding: $gb-spacing;
+    
+    &__inner {
+        margin: $gb-spacing / 2;
+    }
+}
+```
+
 ```php
 <?php
 function custom_gb_styles() {
+    // Compile SCSS to CSS first, then use:
     $css = '
         .gb-container {
-            /* Custom styles */
+            /* Compiled CSS */
         }
     ';
     wp_add_inline_style( 'generateblocks-style', $css );
@@ -169,12 +187,23 @@ add_filter( 'generateblocks_attr_container', 'custom_gb_container_attributes', 1
 ```
 
 #### CSS Generation Filter
+**Note: Use SCSS format - compile to CSS for production**
+
+```scss
+// SCSS format
+.gb-container {
+    // Custom styles using SCSS
+    $spacing: 20px;
+    padding: $spacing;
+}
+```
+
 ```php
 <?php
 function custom_gb_css( $css, $attributes, $block ) {
     if ( 'generateblocks/gb-container' === $block['blockName'] ) {
-        // Add custom CSS
-        $css .= '.gb-container { /* styles */ }';
+        // Add compiled CSS (compile SCSS first)
+        $css .= '.gb-container { /* compiled styles */ }';
     }
     return $css;
 }

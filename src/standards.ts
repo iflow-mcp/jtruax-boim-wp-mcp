@@ -138,12 +138,19 @@ export class WordPressStandards {
   }
 
   /**
-   * Validate CSS code against WordPress coding standards
+   * Validate CSS/SCSS code against WordPress coding standards
    */
   static validateCSS(code: string): CodeValidationResult {
     const errors: string[] = [];
     const warnings: string[] = [];
     const suggestions: string[] = [];
+
+    // Check if code is SCSS format (preferred)
+    const hasScssFeatures = code.includes('$') || code.includes('@mixin') || code.includes('@include') || 
+                           code.includes('&') || code.includes('//') || code.includes('@import');
+    if (!hasScssFeatures && code.trim().length > 0) {
+      suggestions.push('Consider using SCSS format instead of plain CSS for better organization and maintainability');
+    }
 
     // Check for !important (should be avoided)
     if (code.includes('!important')) {

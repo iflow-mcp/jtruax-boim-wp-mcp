@@ -115,7 +115,7 @@ ${phpCode}
 }
 
 /**
- * Generate GenerateBlocks-specific CSS
+ * Generate GenerateBlocks-specific SCSS
  */
 function generateGbStyles(config: {
   blockType: string;
@@ -124,10 +124,11 @@ function generateGbStyles(config: {
 }): string {
   const { blockType, selector, styles } = config;
 
-  const cssCode = `/**
+  const scssCode = `/**
  * GenerateBlocks ${blockType} Custom Styles
  *
  * Target: ${selector}
+ * Format: SCSS (compile to CSS for production)
  */
 
 ${selector} {
@@ -136,21 +137,23 @@ ${Object.entries(styles)
   .join('\n')}
 }
 
-/* Responsive styles */
+// Responsive styles
 @media (max-width: 768px) {
 \t${selector} {
-\t\t/* Mobile-specific styles */
+\t\t// Mobile-specific styles
 \t}
 }
 `;
 
   const phpCode = `<?php
 /**
- * Add GenerateBlocks ${blockType} Custom CSS
+ * Add GenerateBlocks ${blockType} Custom Styles
+ * Note: Compile SCSS to CSS before using in wp_add_inline_style
  */
 function add_gb_${blockType}_custom_css() {
+	// Compile SCSS to CSS first, then use:
 	\$css = '
-${cssCode.split('\n').map(line => `\t\t${line}`).join('\n')}
+${scssCode.split('\n').map(line => `\t\t${line}`).join('\n')}
 	';
 	
 	wp_add_inline_style( 'generateblocks-style', \$css );
@@ -160,10 +163,10 @@ add_action( 'wp_enqueue_scripts', 'add_gb_${blockType}_custom_css', 100 );
 
   return `# GenerateBlocks ${blockType} Custom Styles
 
-## CSS
+## SCSS (compile to CSS for production)
 
-\`\`\`css
-${cssCode}
+\`\`\`scss
+${scssCode}
 \`\`\`
 
 ## PHP Integration
@@ -174,6 +177,9 @@ ${phpCode}
 
 ## Best Practices
 
+- **Always use SCSS format** - compile to CSS for production
+- Use SCSS variables for colors, spacing, and reusable values
+- Use SCSS nesting for better organization
 - Use GenerateBlocks CSS variables when available
 - Target specific block classes for specificity
 - Use responsive breakpoints (768px, 1024px)
@@ -325,6 +331,9 @@ GenerateBlocks is a lightweight, versatile block collection for WordPress Gutenb
 - Follow GenerateBlocks coding standards
 
 ### Styling
+- **Always use SCSS format** - compile to CSS for production
+- Use SCSS variables for colors, spacing, and reusable values
+- Use SCSS nesting for better organization
 - Use GenerateBlocks CSS variables
 - Target specific block classes
 - Use responsive breakpoints
@@ -414,7 +423,7 @@ export function registerGenerateBlocksTools(server: MCPServer): void {
   // Generate GB styles tool
   server.registerTool({
     name: 'generate_gb_styles',
-    description: 'Generate GenerateBlocks-specific CSS',
+    description: 'Generate GenerateBlocks-specific SCSS (compile to CSS for production)',
     inputSchema: {
       type: 'object',
       properties: {
@@ -428,7 +437,7 @@ export function registerGenerateBlocksTools(server: MCPServer): void {
         },
         styles: {
           type: 'object',
-          description: 'CSS properties and values',
+          description: 'SCSS properties and values (will be formatted as SCSS)',
         },
       },
       required: ['blockType', 'selector', 'styles'],

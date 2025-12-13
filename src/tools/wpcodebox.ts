@@ -12,7 +12,6 @@ export interface WpCodeboxSnippet {
   code: string;
   language: 'php' | 'javascript' | 'css' | 'html';
   description?: string;
-  tags?: string[];
   scope?: 'global' | 'admin' | 'frontend';
   priority?: number;
   active?: boolean;
@@ -27,7 +26,6 @@ function formatSnippet(snippet: WpCodeboxSnippet): string {
     code,
     language,
     description = '',
-    tags = [],
     scope = 'global',
     priority = 10,
     active = true,
@@ -43,25 +41,9 @@ function formatSnippet(snippet: WpCodeboxSnippet): string {
  * Scope: ${scope}
  * Priority: ${priority}
  * Active: ${active ? 'Yes' : 'No'}
- * Tags: ${tags.length > 0 ? tags.join(', ') : 'none'}
  */
 
-`;
-
-  // Add language-specific formatting
-  if (language === 'php') {
-    formatted += code;
-    // Ensure proper PHP opening tag
-    if (!code.trim().startsWith('<?php')) {
-      formatted = '<?php\n' + formatted;
-    }
-  } else if (language === 'javascript') {
-    formatted += code;
-  } else if (language === 'css') {
-    formatted += code;
-  } else if (language === 'html') {
-    formatted += code;
-  }
+${code}`;
 
   return formatted;
 }
@@ -84,7 +66,6 @@ WPCodebox is a WordPress plugin for managing code snippets. This guide helps you
 
 ### Optional Fields
 - **Description**: Explanation of what the snippet does
-- **Tags**: Array of tags for organization
 - **Scope**: Where the code runs (global, admin, frontend)
 - **Priority**: Execution priority (default: 10)
 - **Active**: Whether snippet is active (default: true)
@@ -104,10 +85,14 @@ WPCodebox is a WordPress plugin for managing code snippets. This guide helps you
 - Avoid console.log in production
 - Properly enqueue scripts via wp_enqueue_script
 
-### CSS Snippets
+### CSS/SCSS Snippets
+- **Always use SCSS format** instead of plain CSS
+- Use SCSS variables for colors, spacing, and reusable values
+- Use SCSS nesting for better organization
+- Compile SCSS to CSS before using in WordPress
 - Use specific selectors to avoid conflicts
 - Consider GeneratePress/GenerateBlocks compatibility
-- Use CSS variables when possible
+- Use CSS/SCSS variables when possible
 - Avoid !important unless necessary
 
 ## Scope Options
@@ -233,11 +218,6 @@ export function registerWpCodeboxTools(server: MCPServer): void {
         description: {
           type: 'string',
           description: 'Optional description of what the snippet does',
-        },
-        tags: {
-          type: 'array',
-          items: { type: 'string' },
-          description: 'Optional array of tags for organization',
         },
         scope: {
           type: 'string',
